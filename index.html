@@ -1,0 +1,318 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANSH AI - Personal Assistant</title>
+
+<style>
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+}
+body{
+ background:#050914;
+ color:white;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+}
+header{
+ padding:20px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:1px solid #18334d;
+}
+.logo{
+ font-size:25px;
+ font-weight:bold;
+ color:#24cfff;
+ letter-spacing:2px;
+}
+.status{
+ color:#20e6a1;
+ font-size:12px;
+}
+main{
+ max-width:650px;
+ margin:auto;
+ padding:25px 18px;
+ text-align:center;
+}
+h1{
+ margin-top:15px;
+ font-size:32px;
+}
+.sub{
+ color:#8ca9c5;
+ margin-top:10px;
+}
+.orb{
+ width:190px;
+ height:190px;
+ border-radius:50%;
+ margin:40px auto 25px;
+ background:radial-gradient(circle,#42dfff,#0866ad 50%,#07182d 75%);
+ box-shadow:0 0 35px #009dff,0 0 90px #0069b5;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ animation:pulse 3s infinite;
+}
+.orb span{
+ font-size:65px;
+}
+@keyframes pulse{
+ 0%,100%{transform:scale(1)}
+ 50%{transform:scale(1.08)}
+}
+#message{
+ min-height:65px;
+ color:#d9efff;
+ line-height:1.7;
+ margin:20px 0;
+ padding:15px;
+ background:#0b1a2b;
+ border:1px solid #173a57;
+ border-radius:14px;
+}
+button{
+ border:none;
+ padding:14px 20px;
+ border-radius:12px;
+ color:white;
+ font-size:15px;
+ font-weight:bold;
+ cursor:pointer;
+ margin:6px;
+ background:#087fd0;
+}
+button:active{
+ transform:scale(.96);
+}
+.secondary{
+ background:#152c43;
+}
+.card{
+ margin-top:25px;
+ background:#0b1727;
+ border:1px solid #193750;
+ padding:20px;
+ border-radius:18px;
+ text-align:left;
+}
+.card h2{
+ color:#2bcfff;
+ margin-bottom:12px;
+}
+.card p{
+ color:#b7c9dc;
+ line-height:1.8;
+}
+input{
+ width:100%;
+ padding:15px;
+ background:#102238;
+ border:1px solid #235071;
+ color:white;
+ border-radius:12px;
+ outline:none;
+ margin-top:15px;
+ font-size:15px;
+}
+footer{
+ color:#58728a;
+ text-align:center;
+ padding:25px;
+ font-size:12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">ANSH AI</div>
+ <div class="status">● ONLINE</div>
+</header>
+
+<main>
+
+ <h1>Welcome to ANSH AI</h1>
+ <p class="sub">Your Personal Voice Assistant</p>
+
+ <div class="orb">
+  <span>🤖</span>
+ </div>
+
+ <div id="message">
+ नमस्कार! Ansh की वेबसाइट पर आपका स्वागत है।
+ </div>
+
+ <button onclick="startAssistant()">▶ Start Assistant</button>
+ <button class="secondary" onclick="listen()">🎙 Speak</button>
+ <button class="secondary" onclick="stopVoice()">■ Stop</button>
+
+ <div class="card">
+  <h2>Chat with Ansh AI</h2>
+  <input id="question" placeholder="अपना सवाल यहाँ लिखें...">
+  <button onclick="ask()">Send Message</button>
+ </div>
+
+ <div class="card">
+  <h2>About Ansh</h2>
+  <p>
+   नमस्कार! मेरा नाम Ansh है।
+   मुझे Technology, Artificial Intelligence,
+   Website Development और नए Projects बनाना पसंद है।
+   मेरा सपना आगे बढ़ना और कुछ नया बनाना है।
+  </p>
+ </div>
+
+ <div class="card">
+  <h2>My Interests</h2>
+  <p>
+   🚀 Artificial Intelligence<br>
+   💻 Website Development<br>
+   🎖 Army & Defence<br>
+   🎙 Voice Technology<br>
+   🌟 Learning New Skills
+  </p>
+ </div>
+
+</main>
+
+<footer>
+ © 2026 ANSH AI | Created by Ansh
+</footer>
+
+<script>
+
+const message = document.getElementById("message");
+
+function speak(text){
+
+ if(!("speechSynthesis" in window)){
+  message.innerText="आपका ब्राउज़र Voice Support नहीं करता।";
+  return;
+ }
+
+ speechSynthesis.cancel();
+
+ const speech = new SpeechSynthesisUtterance(text);
+ speech.lang="hi-IN";
+ speech.rate=0.88;
+ speech.pitch=0.75;
+ speech.volume=1;
+
+ const voices=speechSynthesis.getVoices();
+
+ const hindiVoice=voices.find(v=>v.lang==="hi-IN");
+ if(hindiVoice) speech.voice=hindiVoice;
+
+ speech.onstart=()=>{
+  message.innerText=text;
+ };
+
+ speechSynthesis.speak(speech);
+}
+
+function startAssistant(){
+
+ speak("नमस्कार! Ansh की वेबसाइट पर आपका स्वागत है। मैं आपका पर्सनल AI असिस्टेंट हूँ। मुझे Ansh ने बनाया है। आइए बातचीत शुरू करते हैं।");
+
+}
+
+function stopVoice(){
+ speechSynthesis.cancel();
+}
+
+function answer(question){
+
+ const q=question.toLowerCase();
+
+ if(q.includes("नाम") || q.includes("name")){
+  return "मेरा नाम Ansh है। स्वागत है आपकी Ansh AI वेबसाइट पर।";
+ }
+
+ if(q.includes("कौन") || q.includes("about")){
+  return "Ansh को टेक्नोलॉजी, आर्टिफिशियल इंटेलिजेंस और वेबसाइट बनाना पसंद है।";
+ }
+
+ if(q.includes("सपना") || q.includes("dream")){
+  return "Ansh का सपना है कि वह आगे बढ़े और टेक्नोलॉजी के क्षेत्र में कुछ नया करे।";
+ }
+
+ if(q.includes("प्रोजेक्ट") || q.includes("project")){
+  return "Ansh को AI और वेबसाइट डेवलपमेंट के नए प्रोजेक्ट बनाना पसंद है।";
+ }
+
+ if(q.includes("नमस्ते") || q.includes("hello") || q.includes("हेलो")){
+  return "नमस्कार! ANSH AI में आपका स्वागत है। आप कैसे हैं?";
+ }
+
+ if(q.includes("कैसे हो")){
+  return "मैं बिल्कुल ठीक हूँ। बताइए, आज मैं आपकी क्या मदद कर सकता हूँ?";
+ }
+
+ return "आपका सवाल मिल गया। फिलहाल मैं Ansh के बारे में और कुछ सामान्य सवालों के जवाब दे सकता हूँ।";
+}
+
+function ask(){
+
+ const input=document.getElementById("question");
+ const q=input.value.trim();
+
+ if(!q) return;
+
+ const response=answer(q);
+
+ input.value="";
+ speak(response);
+
+}
+
+function listen(){
+
+ const Recognition =
+ window.SpeechRecognition ||
+ window.webkitSpeechRecognition;
+
+ if(!Recognition){
+  message.innerText="आपके ब्राउज़र में Voice Recognition उपलब्ध नहीं है।";
+  return;
+ }
+
+ const recognition=new Recognition();
+
+ recognition.lang="hi-IN";
+ recognition.continuous=false;
+ recognition.interimResults=false;
+
+ message.innerText="सुन रहा हूँ... बोलिए।";
+
+ recognition.onresult=(event)=>{
+  const text=event.results[0][0].transcript;
+  document.getElementById("question").value=text;
+  ask();
+ };
+
+ recognition.onerror=()=>{
+  message.innerText="आवाज नहीं समझ आई। फिर से कोशिश करें।";
+ };
+
+ recognition.start();
+
+}
+
+window.speechSynthesis.onvoiceschanged=()=>{
+ speechSynthesis.getVoices();
+};
+
+</script>
+
+</body>
+  </html>
+  
